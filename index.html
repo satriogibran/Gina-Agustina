@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+color:pink;
+text-align:center;
+background:linear-gradient(-45deg,#ff9a9e,#ff4d88,#ff99cc,#ff758c);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+#login{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px pink;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:20px;
+text-align:center;
+outline:none;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:lightpink;
+color:#ff4d88;
+font-weight:bold;
+}
+
+#content{
+display:none;
+position:absolute;
+top:100%;
+left:100%;
+transform:translate(-100%,-100%);
+width:100%;
+}
+
+h1{
+font-size:38px;
+text-shadow:0 0 15px lightpink;
+min-height:50px;
+}
+
+.gallery{
+margin-top:20px;
+opacity:0;
+transition:1s;
+}
+
+.gallery img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:20px;
+margin:8px;
+box-shadow:0 0 20px lightpink;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+#surat{
+margin-top:20px;
+max-width:800px;
+margin-left:auto;
+margin-right:auto;
+white-space:pre-line;
+font-size:18px;
+opacity:0;
+}
+
+.rose{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+#ending{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:35px;
+text-shadow:0 0 20px lightpink;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+<h2>Masukkan Password Sayangg 💌</h2>
+<input type="password" id="pass" placeholder="Password">
+<br>
+<button onclick="cek()">Masuk ❤️</button>
+</div>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div id="content">
+<h1 id="judul"></h1>
+
+<div class="gallery" id="galeri">
+<img src="gambar1.jpeg">
+<img src="gambar2.jpeg">
+<img src="gambar3.jpeg">
+<img src="gambar4.jpeg">
+<img src="gambar5.jpeg">
+</div>
+
+<div id="surat"></div>
+</div>
+
+<div id="ending"></div>
+
+<script>
+
+/* ===== EDIT DI SINI ===== */
+let passwordBenar = "14/02/2026";
+let namaKamu = "Satrio Gibran";
+let namaDia = "Gina Agustina";
+/* ========================= */
+
+function cek(){
+if(document.getElementById("pass").value === passwordBenar){
+document.getElementById("login").style.display="none";
+document.getElementById("content").style.display="block";
+startRomantic();
+}else{
+alert("Password salah 😢");
+}
+}
+
+function startRomantic(){
+
+let music=document.getElementById("music");
+music.volume=0;
+music.play();
+let fadeIn=setInterval(()=>{
+if(music.volume<0.8){
+music.volume+=0.05;
+}else{
+clearInterval(fadeIn);
+}
+},300);
+
+/* EFEK NAMA */
+let teksNama = namaKamu + " ❤️ " + namaDia;
+let i=0;
+function ketikNama(){
+if(i < teksNama.length){
+document.getElementById("judul").innerHTML += teksNama.charAt(i);
+i++;
+setTimeout(ketikNama,120);
+}else{
+setTimeout(munculGaleri,1000);
+}
+}
+ketikNama();
+
+function munculGaleri(){
+document.getElementById("galeri").style.opacity=1;
+setTimeout(tulisSurat,2000);
+}
+
+function tulisSurat(){
+let teks=`Happy Valentine, cintaku ❤️
+
+Aku nggak pernah benar-benar tahu bagaimana cara menjelaskan betapa berharganya kamu dalam hidupku. Sejak kamu datang, semuanya terasa berbeda. Hari-hariku yang biasa saja jadi lebih berwarna, dan hal-hal kecil yang dulu terasa sepele sekarang punya makna karena ada kamu di dalamnya.
+
+Kamu bukan hanya seseorang yang aku sayangi.
+Kamu adalah tempat aku merasa tenang.
+Tempat aku bisa menjadi diri sendiri tanpa takut dihakimi.
+
+Aku bersyukur untuk setiap tawa yang kita bagi, setiap obrolan panjang sampai lupa waktu, bahkan untuk setiap perbedaan yang membuat kita belajar memahami satu sama lain. Dari kamu, aku belajar bahwa cinta itu bukan cuma tentang kata-kata manis, tapi tentang kesabaran, pengertian, dan memilih untuk tetap tinggal meski keadaan tidak selalu mudah.
+
+Terima kasih sudah bertahan bersamaku.
+Terima kasih sudah percaya padaku.
+Terima kasih sudah mencintaiku dengan cara yang begitu tulus.
+
+Aku mungkin bukan laki-laki yang paling sempurna, tapi aku selalu berusaha menjadi yang terbaik untukmu. Aku ingin menjadi seseorang yang bisa kamu banggakan, yang bisa kamu andalkan, dan yang selalu ada ketika kamu butuh sandaran.
+
+Hari ini mungkin hanya satu hari di kalender, tapi perasaanku untukmu bukan sesuatu yang datang setahun sekali. Aku memilih kamu setiap hari. Dalam keadaan senang maupun sulit. Dalam tawa maupun air mata.
+
+Semoga cinta ini terus tumbuh.
+Semoga kita selalu saling menguatkan.
+Dan semoga, apapun yang terjadi nanti, kita tetap berjalan berdampingan.
+Happy Valentine, sayang.💖`;
+
+let j=0;
+document.getElementById("surat").style.opacity=1;
+
+function ketikSurat(){
+if(j<teks.length){
+document.getElementById("surat").innerHTML+=teks.charAt(j);
+j++;
+setTimeout(ketikSurat,25);
+}
+}
+ketikSurat();
+}
+
+function buatMawar(){
+const rose=document.createElement("div");
+rose.classList.add("rose");
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*100+"vw";
+rose.style.animationDuration=(Math.random()*4+3)+"s";
+document.body.appendChild(rose);
+setTimeout(()=>rose.remove(),6000);
+}
+setInterval(buatMawar,400);
+
+}
+
+</script>
+
+</body>
+</html>
